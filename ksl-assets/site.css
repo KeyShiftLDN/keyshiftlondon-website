@@ -1,5 +1,6 @@
 :root{
   --black:#0A0A0A;--teal:#1A7A6E;--teal-bright:#2ABFAF;
+  --teal-ink:#0F5249; /* deep teal for small labels on light surfaces — passes WCAG AA on lime and white */
   --lime:#C8FF00;--lime-alt:#CCFF00;--white:#FFFFFF;
   --display:'Barlow Condensed',sans-serif;--mono:'JetBrains Mono',monospace;
 }
@@ -41,7 +42,7 @@ section{padding:clamp(4rem,9vw,9rem) clamp(1.5rem,6vw,7rem);position:relative}
 .brandmark:hover .nav-arrow{transform:translateX(4px)}
 .brandmark .logo{font-weight:900;font-style:italic;line-height:.82;font-size:1.05rem;color:var(--black);letter-spacing:-.02em}
 .navlinks{display:flex;gap:2rem;align-items:center}
-.navlinks a{font-family:var(--mono);font-size:.74rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--black);text-decoration:none;opacity:.55;transition:opacity .2s;position:relative}
+.navlinks a{font-family:var(--mono);font-size:.74rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--black);text-decoration:none;opacity:.72;transition:opacity .2s;position:relative}
 .navlinks a:not(.nav-cta)::after{content:"";position:absolute;left:0;bottom:-4px;width:100%;height:2px;background:var(--teal);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
 .navlinks a:hover{opacity:1}
 .navlinks a.active{opacity:1}
@@ -73,13 +74,13 @@ section{padding:clamp(4rem,9vw,9rem) clamp(1.5rem,6vw,7rem);position:relative}
 .hero>.wrap{padding-left:clamp(1.5rem,6vw,7rem);padding-right:clamp(1.5rem,6vw,7rem)}
 .hero-stage{display:grid;grid-template-columns:1.12fr .88fr;gap:2rem;align-items:center;position:relative;z-index:2}
 .hero-copy{position:relative;z-index:2}
-.hero-tag{margin-bottom:1.3rem;color:var(--teal)}
+.hero-tag{margin-bottom:1.3rem;color:var(--teal-ink)}
 /* editorial hero accents (reference-inspired) */
 .hero-mark{position:absolute;right:-9%;bottom:-16%;width:54%;max-width:860px;opacity:.1;z-index:0;pointer-events:none;will-change:transform}
 .hero-mark img{width:100%;height:auto;display:block}
 .hero-label{position:absolute;font-family:var(--mono);font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;color:var(--black);opacity:.55;z-index:3;pointer-events:none}
-.hero-desc{font-family:var(--mono);font-size:.64rem;letter-spacing:.05em;text-transform:uppercase;color:var(--black);opacity:.72;display:flex;flex-direction:column;gap:.3rem;margin-top:.5rem;align-self:flex-start;padding-left:8%}
-.hero-desc b{color:var(--teal);font-weight:700}
+.hero-desc{font-family:var(--mono);font-size:.64rem;letter-spacing:.05em;text-transform:uppercase;color:var(--black);opacity:.92;display:flex;flex-direction:column;gap:.3rem;margin-top:.5rem;align-self:flex-start;padding-left:8%}
+.hero-desc b{color:var(--teal-ink);font-weight:700}
 .hero h1{margin-bottom:1.4rem;line-height:.86}
 .hero .huge{font-size:clamp(2.8rem,7.5vw,6.1rem)}
 /* padding gives the overflow:hidden reveal mask room for descenders (p, g, y);
@@ -180,13 +181,13 @@ section{padding:clamp(4rem,9vw,9rem) clamp(1.5rem,6vw,7rem);position:relative}
 
 .audience{background:var(--lime);overflow:hidden}
 .audience-head{text-align:center;margin-bottom:3.5rem}
-.audience-head .chapter{color:var(--teal);justify-content:center}
+.audience-head .chapter{color:var(--teal-ink);justify-content:center}
 .audience-head .chapter::after{content:"";width:34px;height:2px;background:currentColor}
 .audience-head h2{margin:1rem 0}
 .audience-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(258px,1fr));gap:1.5rem}
 .aud-card{background:var(--white);border:2.5px solid var(--black);border-radius:20px;padding:2.5rem 2rem;display:flex;flex-direction:column;transition:transform .3s ease,box-shadow .3s ease;position:relative;transform-style:preserve-3d;will-change:transform}
 .aud-card:hover{box-shadow:8px 8px 0 var(--black)}
-.aud-card .who{font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;color:var(--teal);margin-bottom:1rem}
+.aud-card .who{font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;color:var(--teal-ink);margin-bottom:1rem}
 .aud-card h3{font-size:1.8rem;color:var(--black);line-height:1.08;margin-bottom:.9rem;min-height:2.16em}
 .aud-card .pitch{font-size:1rem;font-weight:400;color:var(--black);opacity:.8;flex:1;margin-bottom:1.8rem}
 .aud-card .pitch strong{font-style:italic;font-weight:800;opacity:1}
@@ -468,7 +469,9 @@ footer a:hover{color:var(--lime)}
    ============================================================ */
 
 /* Hero floating badge */
-.hero-badge{position:absolute;left:-4%;bottom:7%;z-index:4;display:block;background:var(--black);color:#fff;border-radius:14px;padding:1rem 2.6rem 1.05rem 1.2rem;box-shadow:6px 6px 0 var(--teal)}
+.hero-badge{position:absolute;left:-4%;bottom:7%;z-index:4;display:block;background:var(--black);color:#fff;border-radius:14px;padding:1rem 2.6rem 1.05rem 1.2rem;box-shadow:6px 6px 0 var(--teal);text-decoration:none;transition:transform .2s ease,box-shadow .2s ease}
+.hero-badge:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--teal)}
+.hero-badge:active{transform:translate(0,0);box-shadow:4px 4px 0 var(--teal)}
 .hb-kicker{display:block;font-family:var(--mono);font-size:.62rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--lime)}
 .hb-main{display:block;font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:.015em;font-size:1.02rem;line-height:1.05;margin-top:.28rem}
 .hb-arr{position:absolute;top:.85rem;right:1rem;color:var(--lime);font-size:1.05rem}
@@ -567,15 +570,15 @@ h1,h2,h3,h4{text-transform:uppercase}
 /* Section 4 — "Why trust us" feature (big name + overlapping portrait) */
 .trust-feature{text-align:center;overflow:hidden}
 .tf-eyebrow{font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--teal-bright);margin-bottom:1.8rem}
-.tf-namewrap{position:relative;display:inline-block;margin:0 auto}
-.tf-name{font-family:var(--display);font-weight:900;text-transform:uppercase;line-height:.82;color:var(--lime);font-size:clamp(3.2rem,13vw,10.5rem);letter-spacing:-.01em;margin:0;position:relative;z-index:1}
-.tf-portrait{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2;width:clamp(112px,14.4vw,186px);aspect-ratio:3/4;border-radius:50%/44%;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+.tf-namewrap{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:clamp(1.2rem,3vw,2.6rem);margin:0 auto;text-align:left}
+.tf-name{font-family:var(--display);font-weight:900;text-transform:uppercase;line-height:.82;color:var(--lime);font-size:clamp(3.2rem,12vw,9.5rem);letter-spacing:-.01em;margin:0}
+.tf-portrait{position:relative;flex:none;z-index:2;width:clamp(124px,15vw,210px);aspect-ratio:3/4;border-radius:50%/44%;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.55)}
 .tf-portrait img{width:100%;height:100%;object-fit:cover;object-position:center;filter:grayscale(.08) contrast(1.05)}
 .tf-spark{color:var(--lime);font-size:1.7rem;line-height:1;margin:2.2rem 0 1.5rem}
 .tf-role{font-family:var(--mono);font-size:.8rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--lime);margin:0 0 1.1rem}
 .tf-bio{max-width:52ch;margin:0 auto;font-size:clamp(1.05rem,1.6vw,1.3rem);color:rgba(255,255,255,.82);line-height:1.5}
 .tf-meta{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;color:var(--teal-bright);margin-top:1.5rem}
-@media(max-width:520px){.tf-portrait{width:clamp(96px,25.6vw,120px)}}
+@media(max-width:640px){.tf-namewrap{flex-direction:column;gap:1.3rem}.tf-portrait{width:clamp(128px,34vw,168px)}}
 
 /* gallery card sub-line + system delivery detail (Approach) */
 .gc-sub{font-family:var(--mono);font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-bright)}

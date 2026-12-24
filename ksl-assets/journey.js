@@ -138,7 +138,7 @@ async function boot(){
     ground.copy(LIME).lerp(BLACK, dark);
     renderer.setClearColor(ground, 1); scene.fog.color.copy(ground);
     tint.copy(INK).lerp(WHITE, dark);
-    const handoff = 1 - win(p, .9, .985);           // everything fades to plain black at the end
+    const handoff = 1 - win(p, .92, .99);           // everything fades to plain black at the end
     for (const m of tinted){ m.material.color.copy(tint); }
     for (const m of doodles){ m.material.opacity = m.userData.baseOpacity * (.75 + .25*dark) * handoff; m.position.y = m.userData.y + Math.sin(t*m.userData.sp + m.userData.ph)*.12; }
     grid.material.opacity = .22 * dark * handoff;
@@ -175,7 +175,7 @@ async function boot(){
       pn.el.style.transform = `translateY(${((1-o)*18).toFixed(1)}px)`;
       pn.el.classList.toggle('on', o > .02);
     }
-    const move = p < .19 ? -1 : p < .41 ? 0 : p < .65 ? 1 : 2;
+    const move = p < .18 ? -1 : p < .42 ? 0 : p < .66 ? 1 : 2;
     pages.forEach((a,i)=>a.classList.toggle('on', i===move));
     pager.style.opacity = String(handoff);
 

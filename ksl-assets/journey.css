@@ -22,7 +22,18 @@
 .kj-go:hover{text-decoration:underline}
 
 /* live: pinned 3D viewport */
-.kj-live .kj{background:var(--black);height:480vh}
+.kj-live .kj{background:var(--black);height:320vh}
+
+/* skip-the-journey affordance (live mode only) — a self-contained chip stays legible
+   whether the scene is lime or black */
+.kj-skip{display:none}
+.kj-live .kj-skip{display:inline-flex;align-items:center;gap:.4rem;position:absolute;z-index:6;
+  top:clamp(4.8rem,8vh,5.6rem);right:clamp(1rem,5vw,3rem);
+  font-family:var(--mono);font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  text-decoration:none;color:var(--lime);background:var(--black);
+  padding:.5rem .85rem;border:1px solid rgba(200,255,0,.5);border-radius:50px;
+  pointer-events:auto;transition:transform .2s ease,background .2s ease}
+.kj-live .kj-skip:hover{transform:translateY(1px);background:#141414}
 .kj-live .kj::before{display:none}
 .kj-live .kj-view{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .kj-live .kj-stage{display:block;position:absolute;inset:0}
