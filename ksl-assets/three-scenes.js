@@ -83,13 +83,14 @@ async function initGlobe(host) {
     rings.push(rg); globe.add(rg);
   }
 
-  // borough HTML labels
-  const boroughs = [['Southwark', 51.503, -0.089], ['Lambeth', 51.49, -0.12], ['Croydon', 51.376, -0.098]];
-  const labels = boroughs.map(([name, la, lo]) => {
-    const el = document.createElement('span'); el.className = 'globe-label';
-    el.innerHTML = '<b>' + name + '</b> ' + la.toFixed(2) + '°N';
+  // borough HTML labels — the three KSL boroughs sit within ~10km, unresolvable at
+  // globe scale, so they stack as a caption beside the London pin rather than overlapping
+  const boroughs = ['Southwark', 'Lambeth', 'Croydon'];
+  const labels = boroughs.map((name) => {
+    const el = document.createElement('span'); el.className = 'globe-label globe-label--stack';
+    el.innerHTML = '<b>' + name + '</b>';
     uiLayer.appendChild(el);
-    return { el, v: latLon(THREE, la, lo, R) };
+    return { el };
   });
 
   function size() {
@@ -135,14 +136,16 @@ async function initGlobe(host) {
     const frontLon = -0.1278 - pivot.rotation.y * 180 / Math.PI;
     let L = ((frontLon % 360) + 540) % 360 - 180;
     if (lonOut) lonOut.textContent = Math.abs(L).toFixed(2) + '° ' + (L < 0 ? 'W' : 'E');
-    labels.forEach(({ el, v }) => {
-      tmpV.copy(v).applyQuaternion(globe.quaternion).applyEuler(pivot.rotation);
-      const facing = tmpV.clone().normalize().dot(new THREE.Vector3(0, 0, 1));
-      const p = tmpV.clone().project(cam);
-      if (facing > 0.15 && p.z < 1) {
-        el.style.opacity = Math.min(1, (facing - 0.15) * 3);
-        el.style.left = (p.x * 0.5 + 0.5) * 100 + '%';
-        el.style.top = (-p.y * 0.5 + 0.5) * 100 + '%';
+    tmpV.copy(pinPos).applyQuaternion(globe.quaternion).applyEuler(pivot.rotation);
+    const pinFacing = tmpV.clone().normalize().dot(new THREE.Vector3(0, 0, 1));
+    const pp = tmpV.clone().project(cam);
+    const show = pinFacing > 0.15 && pp.z < 1;
+    const px = (pp.x * 0.5 + 0.5) * 100, py = (-pp.y * 0.5 + 0.5) * 100;
+    labels.forEach(({ el }, i) => {
+      if (show) {
+        el.style.opacity = Math.min(1, (pinFacing - 0.15) * 3);
+        el.style.left = (px + 7) + '%';
+        el.style.top = (py + (i - 1) * 6.5) + '%';
       } else el.style.opacity = 0;
     });
 

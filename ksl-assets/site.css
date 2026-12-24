@@ -92,7 +92,8 @@ section{padding:clamp(4rem,9vw,9rem) clamp(1.5rem,6vw,7rem);position:relative}
 .hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1.8rem}
 .hero-visual{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .globe{width:min(725px,120%);aspect-ratio:1;position:relative;display:flex;align-items:center;justify-content:center;will-change:transform;margin-right:-4%}
-.globe-img{width:100%;height:100%;display:block;animation:spin 34s linear infinite;will-change:transform}
+.globe-img{width:100%;height:100%;display:block;animation:spin 34s linear infinite;will-change:transform;transition:opacity .8s ease}
+.globe.scene-on .globe-img{animation:none}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes pulse{0%,100%{opacity:.3;transform:scaleY(.6)}50%{opacity:1;transform:scaleY(1)}}
 
@@ -447,10 +448,13 @@ footer a:hover{color:var(--lime)}
 .globe-fallback{transition:opacity .8s ease}
 .globe.scene-on .globe-fallback{opacity:0}
 .globe-ui{position:absolute;inset:0;pointer-events:none}
-.globe-lon{position:absolute;left:0;bottom:1%;font-family:var(--mono);font-size:.58rem;letter-spacing:.12em;color:var(--teal);opacity:0;transition:opacity .6s}
+.globe-lon{position:absolute;left:0;bottom:1%;font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;color:var(--teal-ink);opacity:0;transition:opacity .6s}
 .globe.scene-on .globe-lon{opacity:.9}
-.globe-label{position:absolute;transform:translate(-50%,-135%);font-family:var(--mono);font-size:.5rem;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);white-space:nowrap;opacity:0;transition:opacity .25s;will-change:left,top}
+.globe-label{position:absolute;transform:translate(-50%,-135%);font-family:var(--mono);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;color:var(--teal-ink);white-space:nowrap;opacity:0;transition:opacity .25s;will-change:left,top}
 .globe-label b{color:var(--black);font-weight:700;margin-right:.3em}
+.globe-label--stack{transform:translate(0,-50%);display:flex;align-items:center;gap:.4em}
+.globe-label--stack b{margin-right:0}
+.globe-label--stack::before{content:"";width:4px;height:4px;background:var(--teal-bright);border-radius:50%;flex:none}
 /* PRE:CORD 3D network scene (shows only when the scene starts; else the list alone) */
 .tpn-scene{position:relative;width:100%;height:clamp(240px,34vw,400px);margin:1.6rem 0 .4rem}
 .tpn-scene.no-webgl{display:none}
