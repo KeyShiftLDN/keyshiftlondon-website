@@ -60,6 +60,11 @@
       <span class="eyebrow">Through the Youth Precision Framework</span>
       <p>every interaction has <span class="lime">purpose.</span><br>every tool has <span class="lime">intent.</span><br>every outcome is <span class="lime">trackable.</span></p>
     </div>
+    <!-- Interactive network: a teal hub links the four roles; the cards below select a cord. Falls back to the cards alone with no WebGL. -->
+    <div class="tpn-scene" data-scene="network" aria-hidden="true">
+      <canvas class="network-canvas"></canvas>
+      <div class="network-ui"></div>
+    </div>
     <div class="tpn-grid">
       <div class="tpn-node" data-node="0"><span class="num">01 / SUPPORT</span><h3>young people</h3><p>connected to structured, identity-first support that meets them where they are.</p></div>
       <div class="tpn-node" data-node="1"><span class="num">02 / TOOLS</span><h3>mentors</h3><p>connected to practical, ready-to-deliver tools, not theory, but a method.</p></div>
@@ -163,8 +168,7 @@
 <script src="ksl-assets/lenis.min.js"></script>
 <script src="ksl-assets/site.js" defer></script>
 <script src="ksl-assets/motion.js" defer></script>
-<!-- 3D scenes paused during the layout rebuild; re-enable once structure is locked:
-<script type="module" src="ksl-assets/three-scenes.js"></script> -->
+<script type="module" src="ksl-assets/three-scenes.js"></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onCfTurnstile" defer></script>
 </body>
 </html>
