@@ -83,16 +83,6 @@ async function initGlobe(host) {
     rings.push(rg); globe.add(rg);
   }
 
-  // borough HTML labels — the three KSL boroughs sit within ~10km, unresolvable at
-  // globe scale, so they stack as a caption beside the London pin rather than overlapping
-  const boroughs = ['Southwark', 'Lambeth', 'Croydon'];
-  const labels = boroughs.map((name) => {
-    const el = document.createElement('span'); el.className = 'globe-label globe-label--stack';
-    el.innerHTML = '<b>' + name + '</b>';
-    uiLayer.appendChild(el);
-    return { el };
-  });
-
   function size() {
     const w = host.clientWidth, h = host.clientHeight;
     renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
@@ -102,52 +92,59 @@ async function initGlobe(host) {
 
   host.classList.add('scene-on');
 
-  // interaction: horizontal drag
-  let dragging = false, lastX = 0, userY = 0, vel = 0;
-  const down = e => { dragging = true; lastX = (e.touches ? e.touches[0].clientX : e.clientX); };
-  const move = e => { if (!dragging) return; const x = (e.touches ? e.touches[0].clientX : e.clientX); vel = (x - lastX) * 0.006; userY += vel; lastX = x; };
+  // interaction: drag to turn (yaw) + tilt (pitch), with release inertia; plus idle pointer parallax
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  let dragging = false, lastX = 0, lastY = 0, userYaw = 0, userPitch = 0, velYaw = 0;
+  let ptrX = 0, ptrY = 0;                                   // normalised pointer over the stage (-1..1)
+  const down = e => { dragging = true; const t = e.touches ? e.touches[0] : e; lastX = t.clientX; lastY = t.clientY; velYaw = 0; };
+  const move = e => {
+    const t = e.touches ? e.touches[0] : e;
+    if (dragging) {
+      const dx = (t.clientX - lastX) * 0.006, dy = (t.clientY - lastY) * 0.006 * 0.6;
+      userYaw += dx; velYaw = dx; userPitch = clamp(userPitch + dy, -0.6, 0.6);
+      lastX = t.clientX; lastY = t.clientY;
+    }
+  };
   const up = () => { dragging = false; };
+  const hover = e => { const r = host.getBoundingClientRect(); ptrX = ((e.clientX - r.left) / r.width) * 2 - 1; ptrY = ((e.clientY - r.top) / r.height) * 2 - 1; };
+  const leave = () => { ptrX = 0; ptrY = 0; };
   if (!REDUCED) {
     host.addEventListener('pointerdown', down); addEventListener('pointermove', move); addEventListener('pointerup', up);
+    host.addEventListener('pointermove', hover); host.addEventListener('pointerleave', leave);
     host.style.cursor = 'grab';
   }
 
-  // spin-in + loop
-  const start = performance.now(), SPIN = 3600;
-  const tmpV = new THREE.Vector3(), camDir = new THREE.Vector3();
-  let running = true, raf = 0;
+  // cinematic entrance (scale + turn, expo-out) then a slow, living idle
+  const start = performance.now(), INTRO = 2400;
+  const easeOutExpo = t => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
+  let running = true, raf = 0, pX = 0, pY = 0;               // pX/pY: smoothed pointer-parallax tilt
   function frame(now) {
     if (!running) return;
-    const t = Math.min((now - start) / SPIN, 1);
-    const ease = 1 - Math.pow(1 - t, 3);
-    const spin = REDUCED ? 0 : (1 - ease) * Math.PI * 2;      // spin in, settle to 0
-    const sway = REDUCED ? 0 : Math.sin(now / 2800) * 0.08 * ease;
-    pivot.rotation.y = spin + sway + userY;
-    if (!dragging) userY *= 0.96;
+    const t = Math.min((now - start) / INTRO, 1);
+    const e = easeOutExpo(t);
 
-    // pulse rings
+    // entrance: ease up from 0.9 scale and unwind a turn; the canvas fades via CSS
+    pivot.scale.setScalar(REDUCED ? 1 : 0.9 + 0.1 * e);
+    const intro = REDUCED ? 0 : (1 - e) * Math.PI * 1.6;
+    const sway = REDUCED ? 0 : Math.sin((now - start) / 5200) * 0.42 * e; // slow, wide breathing around London
+    // idle pointer parallax: whole globe leans toward the cursor, recentres on leave
+    pX += ((REDUCED ? 0 : ptrX * 0.16) - pX) * 0.05;
+    pY += ((REDUCED ? 0 : ptrY * 0.12) - pY) * 0.05;
+
+    pivot.rotation.y = intro + sway + userYaw + pX;
+    pivot.rotation.x = clamp(userPitch + pY, -0.65, 0.65);
+    if (!dragging) { userYaw += velYaw; velYaw *= 0.94; userPitch *= 0.985; } // release inertia + settle tilt
+
+    // London pulse rings — the focal signature
     if (!REDUCED) rings.forEach((r, i) => {
       const p = ((now / 1000) + i * 0.6) % 1.8 / 1.8;
       const s = 1 + p * 3.4; r.scale.set(s, s, s); r.material.opacity = (1 - p) * 0.55;
     });
 
-    // longitude readout + borough labels
-    cam.getWorldDirection(camDir);
+    // live longitude readout (ticks as the globe drifts)
     const frontLon = -0.1278 - pivot.rotation.y * 180 / Math.PI;
-    let L = ((frontLon % 360) + 540) % 360 - 180;
+    const L = ((frontLon % 360) + 540) % 360 - 180;
     if (lonOut) lonOut.textContent = Math.abs(L).toFixed(2) + '° ' + (L < 0 ? 'W' : 'E');
-    tmpV.copy(pinPos).applyQuaternion(globe.quaternion).applyEuler(pivot.rotation);
-    const pinFacing = tmpV.clone().normalize().dot(new THREE.Vector3(0, 0, 1));
-    const pp = tmpV.clone().project(cam);
-    const show = pinFacing > 0.15 && pp.z < 1;
-    const px = (pp.x * 0.5 + 0.5) * 100, py = (-pp.y * 0.5 + 0.5) * 100;
-    labels.forEach(({ el }, i) => {
-      if (show) {
-        el.style.opacity = Math.min(1, (pinFacing - 0.15) * 3);
-        el.style.left = (px + 7) + '%';
-        el.style.top = (py + (i - 1) * 6.5) + '%';
-      } else el.style.opacity = 0;
-    });
 
     renderer.render(scene, cam);
     if (!REDUCED || t < 1) raf = requestAnimationFrame(frame);
