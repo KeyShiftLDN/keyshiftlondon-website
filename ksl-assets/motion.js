@@ -112,19 +112,31 @@
       scrollTrigger: { trigger: close, start: 'top bottom', end: 'bottom top', scrub: true } });
   }
 
-  /* ---------- 5) Journey stage backdrops: mirror each move panel's opacity
-        (journey.js sets panel.style.opacity each frame), so a stage's faint photos
-        fade in exactly with its title, behind the 3D scene ---------- */
+  /* ---------- 5) Journey stage backdrops: faint story photos behind the 3D scene.
+        Each mirrors its move panel's opacity (journey.js sets panel.style.opacity
+        each frame) so it fades in with that title, AND parallax-drifts across the
+        panel's own scroll window — layered by data-depth (sign = direction, the
+        PRE:CORD network drifts most, reading as the closest plane) ---------- */
   var kj = document.getElementById('what-we-do');
   var tiles = kj ? Array.prototype.map.call(kj.querySelectorAll('.kj-si'), function (el) {
-    return { el: el, peak: parseFloat(el.dataset.peak), panel: document.getElementById(el.dataset.panel) };
+    var panel = document.getElementById(el.dataset.panel);
+    return {
+      el: el, peak: parseFloat(el.dataset.peak), depth: parseFloat(el.dataset.depth) || 0, panel: panel,
+      from: panel ? parseFloat(panel.dataset.from) : 0, to: panel ? parseFloat(panel.dataset.to) : 1
+    };
   }) : [];
   if (tiles.length) {
+    var RANGE = DESKTOP ? 90 : 54;                     // px of parallax travel across a move
     (function tick(){
+      var span = kj.offsetHeight - window.innerHeight;
+      var prog = span > 0 ? Math.min(1, Math.max(0, -kj.getBoundingClientRect().top / span)) : 0;
       for (var i = 0; i < tiles.length; i++) {
         var t = tiles[i];
         var po = t.panel ? (parseFloat(t.panel.style.opacity) || 0) : 0;
         t.el.style.opacity = (po * t.peak).toFixed(3);
+        var local = t.to > t.from ? (prog - t.from) / (t.to - t.from) : 0;   // 0..1 through this move
+        var drift = (local - 0.5) * t.depth * RANGE;                         // centred so it passes through 0 at peak
+        t.el.style.transform = 'translate3d(0,' + drift.toFixed(1) + 'px,0) scale(' + (1 + po * 0.05).toFixed(3) + ')';
       }
       requestAnimationFrame(tick);
     })();
