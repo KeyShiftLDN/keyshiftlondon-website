@@ -400,6 +400,32 @@ footer a:hover{color:var(--lime)}
 .don-skip:hover{color:#fff}
 #donateForm .sm-err{color:#FF6B5E;margin-top:.6rem;min-height:1em}
 /* ---- delivery options: compact click-to-reveal outcomes ---- */
+/* ── practitioner growth path — dark spine (training.html) ───────────────── */
+.ppath-sec{background:var(--black);color:var(--white)}
+.ppath-sec .section-head .chapter{color:var(--lime)}
+.ppath-sec .big{color:var(--white)}
+.ppath-sec .big .lime{color:var(--lime)}
+.ppath-sec .lead{color:rgba(255,255,255,.74)}
+.ppath{list-style:none;margin:clamp(2.6rem,5vw,4rem) 0 0;padding:0}
+.ppath-step{display:grid;grid-template-columns:clamp(46px,5vw,62px) 1fr;gap:clamp(1.1rem,3vw,2.4rem)}
+.pp-rail{position:relative;display:flex;justify-content:center}
+.pp-rail::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;transform:translateX(-50%);background:linear-gradient(var(--teal),var(--teal-bright));opacity:.45}
+.ppath-step:last-child .pp-rail::before{display:none}
+.pp-node{position:relative;z-index:1;width:clamp(42px,4.4vw,54px);height:clamp(42px,4.4vw,54px);border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:.92rem;color:var(--teal-bright);background:var(--black);border:2px solid var(--teal-bright)}
+.ppath-step:last-child .pp-node{background:var(--lime);color:var(--black);border-color:var(--lime);font-size:1.2rem}
+.pp-card{padding:.1rem 0 clamp(2.4rem,4.5vw,3.6rem)}
+.ppath-step:last-child .pp-card{padding-bottom:0}
+.pp-stage{font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--teal-bright);display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.pp-title{font-family:var(--display);font-weight:900;text-transform:lowercase;line-height:.92;font-size:clamp(1.8rem,3.6vw,2.7rem);color:var(--white);margin:.5rem 0 .55rem;text-wrap:balance}
+.ppath-step:last-child .pp-title{color:var(--lime)}
+.pp-body{font-size:clamp(.98rem,1.3vw,1.08rem);line-height:1.5;color:rgba(255,255,255,.76);max-width:50ch;margin:0}
+.pp-unlock{margin-top:1.1rem;font-size:.94rem;line-height:1.45;color:rgba(255,255,255,.82);max-width:48ch;margin-bottom:0}
+.pp-u-k{font-family:var(--mono);font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);margin-right:.65rem;padding:.2rem .5rem;border:1px solid rgba(200,255,0,.5);border-radius:50px;white-space:nowrap}
+.pp-go{margin-top:1.3rem;font-family:var(--mono);font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--lime);text-decoration:none;display:inline-flex;align-items:center;gap:.5rem}
+.pp-go .arr{transition:transform .2s}
+.pp-go:hover .arr{transform:translateX(5px)}
+@media(max-width:560px){.ppath-step{grid-template-columns:clamp(38px,11vw,46px) 1fr;gap:1rem}}
+
 .delivery-opts{margin-top:2.4rem;max-width:62rem}
 .do-eyebrow{font-family:var(--mono);font-size:.7rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--teal);margin-bottom:.4rem}
 .dopt{border-top:1.5px solid rgba(10,10,10,.14)}

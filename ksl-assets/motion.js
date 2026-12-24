@@ -23,7 +23,7 @@
   var UNIT = 'h1,h2,h3,h4,p,.chapter,.eyebrow,.lead,.btn,.gcard,.aud-card,.pcb-node,' +
              '.tpn-node,.fs-item,.callout,.pss-card,.dopt,.proof-col,.shape-row,' +
              'picture,.pcb-panel,.tf-quote,.precord-logo,.gallery-pager,.sys-detail,' +
-             '.train-note,.cta-strip,.final-ctas,.don-amts,.form-card,.price-pill';
+             '.train-note,.cta-strip,.final-ctas,.don-amts,.form-card,.price-pill,.ppath-step';
 
   function topLevel(scope){
     var cands = Array.prototype.slice.call(scope.querySelectorAll(UNIT));
